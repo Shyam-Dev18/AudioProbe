@@ -1,0 +1,13 @@
+.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+*.apk
+*.aab
+*.wav
+*.tar
+__pycache__/
+.DS_Store
+**/app_runs/
+device_results/

@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AudioProbe per-device diagnostic report",
+  "type": "object",
+  "required": [
+    "device",
+    "microphones",
+    "audio_inputs",
+    "audio_outputs",
+    "recording_tests",
+    "channel_analysis",
+    "audio_effects",
+    "gcc_phat",
+    "physical_testing",
+    "feasibility"
+  ],
+  "properties": {
+    "device": {
+      "type": "object",
+      "required": ["manufacturer", "model", "device", "android_version", "sdk", "build_fingerprint", "kernel"],
+      "properties": {
+        "manufacturer": {"type": "string"},
+        "brand": {"type": "string"},
+        "model": {"type": "string"},
+        "device": {"type": "string"},
+        "android_version": {"type": "string"},
+        "sdk": {"type": "integer"},
+        "build_fingerprint": {"type": "string"},
+        "kernel": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "microphones": {
+      "type": "object",
+      "required": ["reported_count", "details", "physical_positions_known"],
+      "properties": {
+        "reported_count": {"type": "integer", "minimum": 0},
+        "count_scope": {"type": "string"},
+        "details": {"type": "array", "items": {"type": "object"}},
+        "physical_positions_known": {"type": "boolean"},
+        "physical_positions_note": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "audio_inputs": {
+      "type": "object",
+      "required": ["devices", "accessible_channels", "supported_configurations"],
+      "properties": {
+        "devices": {"type": "array", "items": {"type": "object"}},
+        "accessible_channels": {"type": "array", "items": {"type": "object"}},
+        "supported_configurations": {"type": "array", "items": {"type": "object"}}
+      },
+      "additionalProperties": true
+    },
+    "audio_outputs": {
+      "type": "object",
+      "required": ["devices", "playback_tests"],
+      "properties": {
+        "devices": {"type": "array", "items": {"type": "object"}},
+        "playback_tests": {"type": "array", "items": {"type": "object"}},
+        "property_output_sample_rate_hz": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "recording_tests": {"type": "array", "items": {"type": "object"}},
+    "channel_analysis": {
+      "type": "object",
+      "required": ["correlation", "relative_delay_us", "independence_status"],
+      "properties": {
+        "correlation": {"type": ["number", "null"]},
+        "relative_delay_us": {"type": ["number", "null"]},
+        "exactly_identical_stereo_captures": {"type": "integer", "minimum": 0},
+        "independence_status": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "audio_effects": {"type": "array", "items": {"type": "object"}},
+    "gcc_phat": {
+      "type": "object",
+      "required": ["tested", "results", "physical_validation"],
+      "properties": {
+        "tested": {"type": "boolean"},
+        "results": {"type": "array", "items": {"type": "object"}},
+        "physical_validation": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "physical_testing": {
+      "type": "object",
+      "required": ["completed", "results"],
+      "properties": {
+        "completed": {"type": "boolean"},
+        "results": {"type": "array", "items": {"type": "object"}}
+      },
+      "additionalProperties": true
+    },
+    "feasibility": {
+      "type": "object",
+      "required": ["classification", "reason"],
+      "properties": {
+        "classification": {"enum": ["PASS", "CONDITIONAL", "FAIL"]},
+        "reason": {"type": "string"},
+        "physical_validation": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "generated_at": {"type": "string"},
+    "application_version": {"type": "string"}
+  },
+  "additionalProperties": true
+}
